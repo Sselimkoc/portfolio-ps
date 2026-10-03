@@ -24,7 +24,8 @@
     "aboutTitle": "About",
     "educationTitle": "Education",
     "endProfile": "End of Profile",
-    "downloadCV": "Download CV"
+    "downloadCV": "Download CV",
+    "gpaLabel": "GPA"
   },
   "projects": {
     "description": "Description",
@@ -254,6 +255,16 @@
       "tagsPlaceholder": "Tags (comma-separated, e.g. TypeScript, React)",
       "hrefPlaceholder": "Medium post link",
       "publishedAtPlaceholder": "Published date (e.g. January 2024)"
+    },
+    "educationList": {
+      "title": "Manage Education",
+      "addNew": "Add New Education",
+      "add": "Add Education",
+      "delete": "Delete",
+      "yearsPlaceholder": "Years (e.g. 2026 – Present)",
+      "orderPlaceholder": "Order (1 is on top)",
+      "addFailed": "Could not add education",
+      "deleteFailed": "Could not delete education"
     }
   },
   "diagrams": {

@@ -60,6 +60,7 @@ function Skeleton({ className = '' }: { className?: string }) {
 // ─── Tab: About ─────────────────────────────────────────────────────────────
 
 function AboutTab({ data, loading }: { data: PortfolioData | null; loading: boolean }) {
+  const { t } = useTranslation()
   const profile = data?.profile
 
   if (loading) {
@@ -105,8 +106,9 @@ function AboutTab({ data, loading }: { data: PortfolioData | null; loading: bool
       )}
 
       {/* Education */}
-      {profile?.school && (
+      {data?.education.map((item) => (
         <motion.div
+          key={`${item.school}-${item.department}`}
           variants={fadeUp}
           className="rounded-2xl border border-white/15 backdrop-blur-[28px] px-4 py-3 shadow-lg"
           style={{ backgroundColor: 'rgba(18,18,20,0.50)' }}
@@ -116,17 +118,19 @@ function AboutTab({ data, loading }: { data: PortfolioData | null; loading: bool
               <GraduationCap size={15} className="text-white/70" />
             </div>
             <div className="min-w-0">
-              <p className="text-white/90 text-sm font-semibold leading-snug">{profile.school}</p>
-              {profile.department && (
-                <p className="text-white/55 text-xs mt-0.5">{profile.department}</p>
-              )}
-              {profile.years && (
-                <p className="text-white/40 text-xs mt-0.5">{profile.years}</p>
+              <p className="text-white/90 text-sm font-semibold leading-snug">{item.school}</p>
+              <p className="text-white/55 text-xs mt-0.5">{item.department}</p>
+              {(item.years || item.gpa) && (
+                <p className="text-white/40 text-xs mt-0.5">
+                  {[item.years, item.gpa && `${t('profile.gpaLabel')} ${item.gpa}`]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </p>
               )}
             </div>
           </div>
         </motion.div>
-      )}
+      ))}
 
       {/* Email */}
       {profile?.email && (

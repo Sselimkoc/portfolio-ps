@@ -4,10 +4,12 @@ import { useTranslation } from 'react-i18next'
 import ProtectedRoute from '../components/ProtectedRoute'
 import {
   addBlogPost,
+  addEducation,
   addExperience,
   addProject,
   addSkill,
   deleteBlogPost,
+  deleteEducation,
   deleteExperience,
   deleteProject,
   deleteSkill,
@@ -18,6 +20,7 @@ import {
 } from '../components/queries'
 import type {
   BlogPostPayload,
+  EducationPayload,
   ExperiencePayload,
   ProfilePayload,
   ProjectPayload,
@@ -53,6 +56,12 @@ function AdminPanel() {
   const [experienceLanguage, setExperienceLanguage] = useState<'en' | 'tr'>(
     i18n.language as 'en' | 'tr',
   )
+  const [educationLanguage, setEducationLanguage] = useState<'en' | 'tr'>(
+    i18n.language as 'en' | 'tr',
+  )
+  const [education, setEducation] = useState(data.education)
+  const [newEducation, setNewEducation] =
+    useState<Partial<EducationPayload> | null>(null)
 
   // Veritabanı boşsa formun çökmemesi için varsayılan değerlerle başlatıyoruz
   const [profile, setProfile] = useState<ProfilePayload>(() => {
@@ -104,6 +113,7 @@ function AdminPanel() {
     setProfileLanguage(lang)
     setProjectLanguage(lang)
     setExperienceLanguage(lang)
+    setEducationLanguage(lang)
     setBlogLanguage(lang)
   }, [i18n.language])
 
@@ -155,6 +165,21 @@ function AdminPanel() {
     }
     loadProjects()
   }, [projectLanguage])
+
+  // Eğitim verilerini dile göre güncelle
+  useEffect(() => {
+    const loadEducation = async () => {
+      try {
+        const newData = await (getPortfolioData as any)({
+          data: { language: educationLanguage },
+        })
+        setEducation(newData.education || [])
+      } catch (error) {
+        console.error('Failed to load education:', error)
+      }
+    }
+    loadEducation()
+  }, [educationLanguage])
 
   // Experience verilerini dile göre güncelle
   useEffect(() => {
@@ -337,6 +362,39 @@ function AdminPanel() {
       alert(t('admin.messages.experienceAdded'))
     } catch (error) {
       alert(t('admin.messages.experienceAddFailed'))
+    }
+  }
+
+  const handleAddEducation = async () => {
+    if (!newEducation?.school || !newEducation.department) return
+    try {
+      await (addEducation as any)({
+        data: {
+          ...newEducation,
+          order: Number(newEducation.order) || 0,
+          language: educationLanguage,
+        },
+      })
+      const newData = await (getPortfolioData as any)({
+        data: { language: educationLanguage },
+      })
+      setEducation(newData.education || [])
+      setNewEducation(null)
+    } catch (error) {
+      alert(t('admin.educationList.addFailed'))
+    }
+  }
+
+  const handleDeleteEducation = async (id: number) => {
+    if (!confirm(t('admin.messages.confirmDelete'))) return
+    try {
+      await (deleteEducation as any)({ data: { id } })
+      const newData = await (getPortfolioData as any)({
+        data: { language: educationLanguage },
+      })
+      setEducation(newData.education || [])
+    } catch (error) {
+      alert(t('admin.educationList.deleteFailed'))
     }
   }
 
@@ -531,36 +589,6 @@ function AdminPanel() {
                   setProfile((prev: ProfilePayload) => ({
                     ...prev,
                     cvUrl: e.target.value,
-                  }))
-                }
-              />
-            </div>
-          </div>
-
-          <div className="space-y-4 border-t border-white/10 pt-4">
-            <h3 className="text-sm font-medium text-white/70">
-              {t('admin.education')}
-            </h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <input
-                placeholder={t('admin.profile.schoolPlaceholder')}
-                className="bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-blue-500"
-                value={profile.school || ''}
-                onChange={(e) =>
-                  setProfile((prev: ProfilePayload) => ({
-                    ...prev,
-                    school: e.target.value,
-                  }))
-                }
-              />
-              <input
-                placeholder={t('admin.profile.departmentPlaceholder')}
-                className="bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-blue-500"
-                value={profile.department || ''}
-                onChange={(e) =>
-                  setProfile((prev: ProfilePayload) => ({
-                    ...prev,
-                    department: e.target.value,
                   }))
                 }
               />
@@ -808,6 +836,121 @@ function AdminPanel() {
                 className="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm font-medium transition"
               >
                 {t('admin.projects.add')}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Education Management Section */}
+        <div className="mt-12 space-y-6 bg-gray-800 p-6 rounded-xl border border-white/10">
+          <div className="flex justify-between items-center border-b border-white/10 pb-2">
+            <h2 className="text-xl font-semibold">
+              {t('admin.educationList.title')}
+            </h2>
+            <select
+              value={educationLanguage}
+              onChange={(e) =>
+                setEducationLanguage(e.target.value as 'en' | 'tr')
+              }
+              className="bg-white/5 border border-white/10 rounded px-3 py-1 text-sm outline-none focus:border-blue-500"
+            >
+              <option value="en">English</option>
+              <option value="tr">Türkçe</option>
+            </select>
+          </div>
+
+          <div className="mt-4 space-y-3">
+            {education.map((item: any) => (
+              <div
+                key={item.id}
+                className="bg-white/5 border border-white/10 rounded p-3 flex justify-between items-start"
+              >
+                <div>
+                  <p className="text-white font-semibold text-sm">
+                    {item.order}. {item.school}
+                  </p>
+                  <p className="text-white/60 text-xs">
+                    {[item.department, item.years, item.gpa]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                </div>
+                <button
+                  onClick={() => handleDeleteEducation(item.id)}
+                  className="text-red-400 hover:text-red-300 text-xs"
+                >
+                  {t('admin.educationList.delete')}
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="border-t border-white/10 pt-4">
+            <h3 className="text-sm font-medium text-white/70 mb-3">
+              {t('admin.educationList.addNew')} ({educationLanguage.toUpperCase()})
+            </h3>
+            <div className="space-y-2">
+              <input
+                placeholder={t('admin.profile.schoolPlaceholder')}
+                className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-blue-500"
+                value={newEducation?.school ?? ''}
+                onChange={(e) =>
+                  setNewEducation((prev: any) => ({
+                    ...prev,
+                    school: e.target.value,
+                  }))
+                }
+              />
+              <input
+                placeholder={t('admin.profile.departmentPlaceholder')}
+                className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-blue-500"
+                value={newEducation?.department ?? ''}
+                onChange={(e) =>
+                  setNewEducation((prev: any) => ({
+                    ...prev,
+                    department: e.target.value,
+                  }))
+                }
+              />
+              <input
+                placeholder={t('admin.educationList.yearsPlaceholder')}
+                className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-blue-500"
+                value={newEducation?.years ?? ''}
+                onChange={(e) =>
+                  setNewEducation((prev: any) => ({
+                    ...prev,
+                    years: e.target.value,
+                  }))
+                }
+              />
+              <input
+                placeholder={t('admin.profile.gpaPlaceholder')}
+                className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-blue-500"
+                value={newEducation?.gpa ?? ''}
+                onChange={(e) =>
+                  setNewEducation((prev: any) => ({
+                    ...prev,
+                    gpa: e.target.value,
+                  }))
+                }
+              />
+              <input
+                type="number"
+                placeholder={t('admin.educationList.orderPlaceholder')}
+                className="w-full bg-white/5 border border-white/10 rounded px-3 py-2 text-sm outline-none focus:border-blue-500"
+                value={newEducation?.order ?? ''}
+                onChange={(e) =>
+                  setNewEducation((prev: any) => ({
+                    ...prev,
+                    order: e.target.value,
+                  }))
+                }
+              />
+              <button
+                onClick={handleAddEducation}
+                className="w-full bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm font-medium transition"
+              >
+                {t('admin.educationList.add')}
               </button>
             </div>
           </div>

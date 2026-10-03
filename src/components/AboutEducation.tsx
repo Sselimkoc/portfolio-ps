@@ -10,12 +10,12 @@ interface AboutEducationProps {
   githubUrl: string
   linkedinUrl: string
   cvUrl?: string
-  education: {
+  education: Array<{
     school: string
     department: string
     years?: string
     gpa?: string
-  }
+  }>
   onExternalLink?: (url: string) => void
 }
 

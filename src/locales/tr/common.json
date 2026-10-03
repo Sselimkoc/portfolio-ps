@@ -24,7 +24,8 @@
     "aboutTitle": "HAKKIMDA",
     "educationTitle": "EĞİTİM",
     "endProfile": "Profilin Sonu",
-    "downloadCV": "CV İndir"
+    "downloadCV": "CV İndir",
+    "gpaLabel": "GNO"
   },
   "projects": {
     "description": "AÇIKLAMA",
@@ -254,6 +255,16 @@
       "tagsPlaceholder": "Etiketler (virgülle ayrılmış, örn. TypeScript, React)",
       "hrefPlaceholder": "Medium yazı linki",
       "publishedAtPlaceholder": "Yayın tarihi (örn. Ocak 2024)"
+    },
+    "educationList": {
+      "title": "Eğitimi Yönet",
+      "addNew": "Yeni Eğitim Ekle",
+      "add": "Eğitim Ekle",
+      "delete": "Sil",
+      "yearsPlaceholder": "Yıllar (örn. 2026 – Devam ediyor)",
+      "orderPlaceholder": "Sıra (1 en üstte)",
+      "addFailed": "Eğitim eklenemedi",
+      "deleteFailed": "Eğitim silinemedi"
     }
   },
   "diagrams": {

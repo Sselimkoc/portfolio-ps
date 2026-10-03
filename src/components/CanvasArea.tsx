@@ -307,12 +307,12 @@ export default function CanvasArea() {
                     <AboutEducation
                       {...data.profile}
                       cvUrl={data.profile.cvUrl ?? undefined}
-                      education={{
-                        school: data.profile.school,
-                        department: data.profile.department,
-                        years: data.profile.years ?? undefined,
-                        gpa: data.profile.gpa ?? undefined,
-                      }}
+                      education={data.education.map((item) => ({
+                        school: item.school,
+                        department: item.department,
+                        years: item.years ?? undefined,
+                        gpa: item.gpa ?? undefined,
+                      }))}
                       onExternalLink={(url) => {
                         setWarningDialog({
                           isOpen: true,

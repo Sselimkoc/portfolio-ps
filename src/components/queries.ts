@@ -40,6 +40,16 @@ export type ProjectPayload = {
   language: string // "en" or "tr"
 }
 
+export type EducationPayload = {
+  id?: number
+  school: string
+  department: string
+  years?: string
+  gpa?: string
+  order: number
+  language: string // "en" or "tr"
+}
+
 export type ExperiencePayload = {
   id?: number
   role: string
@@ -109,7 +119,8 @@ function requireStrings(data: Record<string, unknown>, fields: Array<string>) {
 
 async function fetchPortfolioData(language: string) {
   const prisma = await initializePrisma()
-  const [profile, skills, projects, experience, blogPosts] = await Promise.all([
+  const [profile, skills, projects, education, experience, blogPosts] =
+    await Promise.all([
     prisma.profile.findFirst({ where: { language } }),
     prisma.skill.findMany(),
     // Aynı sıradakiler arasında yeni eklenen önce gelir
@@ -117,6 +128,7 @@ async function fetchPortfolioData(language: string) {
       where: { language },
       orderBy: [{ order: 'asc' }, { id: 'desc' }],
     }),
+    prisma.education.findMany({ where: { language }, orderBy: { order: 'asc' } }),
     prisma.experience.findMany({ where: { language }, orderBy: { order: 'asc' } }),
     prisma.blogPost.findMany({ where: { language }, orderBy: { createdAt: 'desc' } }),
   ])
@@ -126,6 +138,7 @@ async function fetchPortfolioData(language: string) {
     skills: groupAndSortSkills(skills),
     rawSkills: skills,
     projects,
+    education,
     experience,
     blogPosts,
   }
@@ -279,6 +292,30 @@ export const updateProject = createServerFn({ method: 'POST' })
       where: { id: id! },
       data: rest,
     })
+    invalidatePortfolioCache()
+    return result
+  })
+
+export const addEducation = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .inputValidator((data: EducationPayload) => {
+    requireStrings(data, ['school', 'department', 'language'])
+    return data
+  })
+  .handler(async ({ data }) => {
+    const prisma = await initializePrisma()
+    const { id: _id, ...rest } = data
+    const result = await prisma.education.create({ data: rest })
+    invalidatePortfolioCache()
+    return result
+  })
+
+export const deleteEducation = createServerFn({ method: 'POST' })
+  .middleware([authMiddleware])
+  .inputValidator(requireId)
+  .handler(async ({ data }) => {
+    const prisma = await initializePrisma()
+    const result = await prisma.education.delete({ where: { id: data.id } })
     invalidatePortfolioCache()
     return result
   })
