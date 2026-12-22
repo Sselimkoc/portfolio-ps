@@ -140,6 +140,19 @@ code {
   border-radius: 4px;
 }
 
+/* Yılbaşı kar efekti - IntroOverlay */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--drift), 55vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 115vh, 0);
+  }
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   * {

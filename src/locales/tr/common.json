@@ -47,6 +47,7 @@
     "selectItem": "Bir deneyim seçin"
   },
   "hero": {
+    "newYearBadge": "Mutlu Yıllar",
     "title": "Sistem tasarlamayı, kod yazmaktan önde tutan biri",
     "subtitleName": "Selim Koç",
     "subtitle": "Software Engineer · Full-Stack Developer",

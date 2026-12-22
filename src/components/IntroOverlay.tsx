@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from '@tanstack/react-router'
+import SnowOverlay from './SnowOverlay'
 
 
 interface IntroOverlayProps {
@@ -97,6 +98,9 @@ export default function IntroOverlay({
             transition={{ duration: 0.8, ease: 'easeOut' }}
           />
 
+          {/* Kar yağışı - yılbaşı teması */}
+          <SnowOverlay />
+
           {/* Language Toggle Button - Top Right */}
           <motion.button
             onClick={toggleLanguage}
@@ -134,6 +138,15 @@ export default function IntroOverlay({
             animate="visible"
             exit="exit"
           >
+            {/* Yılbaşı Rozeti */}
+            <motion.div variants={itemVariants} className="mb-6 flex justify-center">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-amber-200/25 bg-amber-500/10 backdrop-blur-xl text-xs md:text-sm font-medium text-amber-100 shadow-[0_0_20px_rgba(251,191,36,0.15)]">
+                <span aria-hidden="true">✨</span>
+                {t('hero.newYearBadge')}
+                <span aria-hidden="true">✨</span>
+              </span>
+            </motion.div>
+
             {/* 1. Ana Başlık */}
             <motion.h1
               className="text-[84px] font-bold text-white leading-[1.1] tracking-[-0.04em] font-heading"
