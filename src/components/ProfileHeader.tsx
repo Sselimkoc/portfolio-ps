@@ -30,22 +30,40 @@ export default function ProfileHeader({
 
   return (
     <div className="flex items-start justify-between gap-6">
-      <div className="min-w-0">
-        <h1
-          className="text-4xl font-bold text-white tracking-tight"
-          style={{ textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}
-        >
-          {name}
-        </h1>
+      <div className="flex items-start gap-4 min-w-0">
+        <div className="relative shrink-0">
+          <div
+            className="absolute -inset-2.5 rounded-full bg-white/10 blur-lg"
+            aria-hidden="true"
+          />
+          <div className="relative w-20 h-20 rounded-full p-[3px] bg-gradient-to-br from-white/70 via-white/15 to-white/70 shadow-xl">
+            <div className="w-full h-full rounded-full overflow-hidden ring-1 ring-black/40">
+              <img
+                src="/skpp.jpeg"
+                alt={name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="text-white/75 text-sm font-medium">{roleLine}</span>
-          {displayLocation && (
-            <>
-              <span className="text-white/25 select-none">·</span>
-              <span className="text-white/45 text-sm">{displayLocation}</span>
-            </>
-          )}
+        <div className="min-w-0 pt-1">
+          <h1
+            className="text-4xl font-bold text-white tracking-tight"
+            style={{ textShadow: '0 1px 2px rgba(0,0,0,0.4)' }}
+          >
+            {name}
+          </h1>
+
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className="text-white/75 text-sm font-medium">{roleLine}</span>
+            {displayLocation && (
+              <>
+                <span className="text-white/25 select-none">·</span>
+                <span className="text-white/45 text-sm">{displayLocation}</span>
+              </>
+            )}
+          </div>
         </div>
       </div>
 

@@ -457,12 +457,20 @@ export default function MobileGate() {
         transition={{ duration: 0.65, delay: 0.12, ease: [0.2, 0.65, 0.3, 0.9] }}
       >
         {/* Avatar */}
-        <div className="mb-3 w-20 h-20 rounded-full ring-2 ring-white/25 shadow-xl overflow-hidden">
-          <img
-            src="/skpp.jpeg"
-            alt={t('hero.subtitleName')}
-            className="w-full h-full object-cover"
+        <div className="relative mb-3">
+          <div
+            className="absolute -inset-3 rounded-full bg-white/10 blur-xl"
+            aria-hidden="true"
           />
+          <div className="relative w-20 h-20 rounded-full p-[3px] bg-gradient-to-br from-white/70 via-white/15 to-white/70 shadow-xl">
+            <div className="w-full h-full rounded-full overflow-hidden ring-1 ring-black/40">
+              <img
+                src="/skpp.jpeg"
+                alt={t('hero.subtitleName')}
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         {/* Name */}
